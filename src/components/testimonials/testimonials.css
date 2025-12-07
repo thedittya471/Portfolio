@@ -1,0 +1,298 @@
+/* Testimonials Wrapper */
+.testimonials__wrapper {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+/* Background decorations */
+.testimonials__bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.testimonials__bg-shape--1 {
+    width: 200px;
+    height: 200px;
+    border: 1px dashed rgba(253, 75, 107, 0.15);
+    top: -30px;
+    left: -80px;
+    animation: shapeRotate 20s linear infinite;
+}
+
+.testimonials__bg-shape--2 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(253, 75, 107, 0.08) 0%, transparent 70%);
+    bottom: 20px;
+    right: -60px;
+    animation: shapeFloat 5s ease-in-out infinite;
+}
+
+.testimonials__quote-icon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8rem;
+    font-family: Georgia, serif;
+    color: var(--first-color);
+    opacity: 0.06;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes shapeRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shapeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Swiper container */
+.testimonials__container {
+    padding: 2rem 1rem 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Testimonial card */
+.testimonials__card {
+    background: var(--container-color);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonials__card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(253, 75, 107, 0.12);
+}
+
+.testimonials__card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--first-color), rgba(253, 75, 107, 0.5));
+}
+
+.testimonials__card-decoration {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at bottom right, rgba(253, 75, 107, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Card header */
+.testimonials__card-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Avatar */
+.testimonials__avatar-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.testimonials__avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--first-color);
+    position: relative;
+    z-index: 1;
+}
+
+.testimonials__avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border: 2px dashed rgba(253, 75, 107, 0.3);
+    border-radius: 50%;
+    animation: ringRotate 10s linear infinite;
+}
+
+@keyframes ringRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Info */
+.testimonials__info {
+    flex: 1;
+}
+
+.testimonials__name {
+    font-size: var(--h3-font-size);
+    color: var(--title-color-alt);
+    font-weight: var(--font-bold);
+    margin-bottom: 0.25rem;
+}
+
+.testimonials__role {
+    font-size: var(--small-font-size);
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.testimonials__rating {
+    display: flex;
+    gap: 0.15rem;
+}
+
+.testimonials__star {
+    font-size: 0.9rem;
+    animation: starPulse 1.5s ease-in-out infinite;
+}
+
+.testimonials__star:nth-child(1) { animation-delay: 0s; }
+.testimonials__star:nth-child(2) { animation-delay: 0.1s; }
+.testimonials__star:nth-child(3) { animation-delay: 0.2s; }
+.testimonials__star:nth-child(4) { animation-delay: 0.3s; }
+.testimonials__star:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes starPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* Content */
+.testimonials__content {
+    position: relative;
+    padding: 0 1rem;
+}
+
+.testimonials__quote-mark {
+    font-family: Georgia, serif;
+    font-size: 3rem;
+    color: var(--first-color);
+    opacity: 0.3;
+    line-height: 1;
+    position: absolute;
+    top: -10px;
+    left: -5px;
+}
+
+.testimonials__quote-mark--end {
+    left: auto;
+    right: -5px;
+    bottom: -30px;
+    top: auto;
+}
+
+.testimonials__comment {
+    font-size: var(--normal-font-size);
+    color: var(--text-color);
+    line-height: 1.8;
+    text-align: center;
+    font-style: italic;
+    padding: 0.5rem 1.5rem;
+}
+
+/* Swiper pagination */
+.testimonials__container .swiper-pagination {
+    bottom: 0;
+}
+
+.testimonials__container .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: var(--text-color);
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+.testimonials__container .swiper-pagination-bullet-active {
+    width: 30px;
+    border-radius: 5px;
+    background: var(--first-color);
+    opacity: 1;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .testimonials__wrapper {
+        padding: 1rem 0;
+        max-width: 100%;
+    }
+    
+    .testimonials__container {
+        padding: 1rem 0.5rem 3rem;
+    }
+    
+    .testimonials__card {
+        padding: 1.75rem;
+    }
+    
+    .testimonials__card-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .testimonials__avatar {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .testimonials__rating {
+        justify-content: center;
+    }
+    
+    .testimonials__bg-shape {
+        display: none;
+    }
+    
+    .testimonials__comment {
+        font-size: var(--small-font-size);
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .testimonials__wrapper {
+        padding: 0.5rem 0;
+    }
+    
+    .testimonials__container {
+        padding: 0.5rem 0 2.5rem;
+    }
+    
+    .testimonials__card {
+        padding: 1.5rem;
+    }
+    
+    .testimonials__quote-mark {
+        font-size: 2rem;
+    }
+    
+    .testimonials__comment {
+        padding: 0.5rem 0.5rem;
+    }
+    
+    .testimonials__name {
+        font-size: var(--normal-font-size);
+    }
+    
+    .testimonials__role {
+        font-size: var(--smaller-font-size);
+    }
+}
