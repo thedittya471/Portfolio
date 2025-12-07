@@ -86,7 +86,7 @@ portfolio/
 
 ## 🔗 Links
 
-- **Live Demo**: [Coming Soon]
+- **Live Demo**: [Live Demo](https://dittyamaity471.netlify.app/)
 - **GitHub**: [thedittya471](https://github.com/thedittya471)
 - **LinkedIn**: [Dittya Maity](https://www.linkedin.com/in/dittya-maity25150/)
 - **Instagram**: [@_dittya__maity_](https://www.instagram.com/_dittya__maity_/)
